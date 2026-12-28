@@ -1,6 +1,6 @@
 import { addDays, dayAt, yearOf, type Day } from './day.ts';
 import type { Flags } from './flags.ts';
-import { balance, rejection, type Freeze } from './freeze.ts';
+import { balance, isFrozen, rejection, type Freeze } from './freeze.ts';
 import type { Member, Store } from './store.ts';
 import { celebration, currentStreak, streakMessage } from './streak.ts';
 
@@ -45,7 +45,9 @@ export class GymApp {
     const member = this.find(memberId);
     const today = this.today();
     const visits = new Set(member.visits);
-    const streak = currentStreak(visits, today);
+    const freezeStreak = this.flags().freezeStreak;
+    const frozen = (day: Day) => freezeStreak && isFrozen(member.freezes, day);
+    const streak = currentStreak(visits, today, frozen);
     const visitedToday = visits.has(today);
 
     const stateOf = (day: Day): DayState => {
@@ -65,7 +67,7 @@ export class GymApp {
         const day = addDays(today, offset);
         return { day, state: stateOf(day) };
       }),
-      freezing: this.flags().freezeStreak ? freezingView(member.freezes, visits, today) : undefined,
+      freezing: freezeStreak ? freezingView(member.freezes, visits, today) : undefined,
     };
   }
 

@@ -2,7 +2,6 @@
   {
     "ejemplo": 1,
     "titulo": "Vuelve y la racha sigue",
-    "pendiente": true,
     "dado": { "visitas": ["2026-07-27..2026-07-31"] },
     "cuando": [
       { "el": "2026-07-31", "accion": "congelar", "desde": "2026-08-01", "hasta": "2026-08-04" },
@@ -13,7 +12,6 @@
   {
     "ejemplo": 2,
     "titulo": "Mientras está congelada",
-    "pendiente": true,
     "dado": { "visitas": ["2026-07-27..2026-07-31"] },
     "cuando": [
       { "el": "2026-07-31", "accion": "congelar", "desde": "2026-08-01", "hasta": "2026-08-04" }
@@ -23,7 +21,6 @@
   {
     "ejemplo": 3,
     "titulo": "Al acabar no hay margen",
-    "pendiente": true,
     "dado": { "visitas": ["2026-07-27..2026-07-31"] },
     "cuando": [
       { "el": "2026-07-31", "accion": "congelar", "desde": "2026-08-01", "hasta": "2026-08-04" }
@@ -33,7 +30,6 @@
   {
     "ejemplo": 4,
     "titulo": "No arregla una racha rota",
-    "pendiente": true,
     "dado": { "visitas": ["2026-07-27..2026-07-29"] },
     "cuando": [
       { "el": "2026-07-31", "accion": "congelar", "desde": "2026-07-31", "hasta": "2026-08-04" }
@@ -61,7 +57,6 @@
   {
     "ejemplo": 7,
     "titulo": "Congela desde hoy",
-    "pendiente": true,
     "dado": { "visitas": ["2026-07-27..2026-07-30"] },
     "cuando": [
       { "el": "2026-07-31", "accion": "congelar", "desde": "2026-07-31", "hasta": "2026-08-02" }
@@ -116,7 +111,6 @@
   {
     "ejemplo": 13,
     "titulo": "Viene un día congelado",
-    "pendiente": true,
     "dado": { "visitas": ["2026-07-27..2026-07-31"], "congelaciones": ["2026-08-01..2026-08-04"] },
     "cuando": [
       { "el": "2026-08-02", "accion": "registrar visita" }
@@ -165,7 +159,6 @@
   {
     "ejemplo": 18,
     "titulo": "Con el interruptor apagado",
-    "pendiente": true,
     "dado": { "visitas": ["2026-07-27..2026-07-31"], "congelaciones": ["2026-08-01..2026-08-04"], "interruptor": "apagado" },
     "cuando": [],
     "entonces": { "el": "2026-08-03", "racha": 0, "mensaje": "Empieza tu racha hoy" }
