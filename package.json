@@ -1,0 +1,25 @@
+{
+  "name": "taller-sdd",
+  "version": "1.0.0",
+  "description": "Repositorio de práctica de desarrollo guiado por especificaciones: la racha de asistencia de GymApp",
+  "author": "ITNOVE",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "dev": "tsx watch --clear-screen=false src/main.ts",
+    "test": "vitest run",
+    "typecheck": "tsc",
+    "check": "npm run typecheck && npm test"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.0",
+    "tsx": "^4.23.0",
+    "typescript": "^5.9.0",
+    "vitest": "^4.1.12",
+    "vite": "^7.3.0"
+  }
+}

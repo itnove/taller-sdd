@@ -1,0 +1,71 @@
+[
+  {
+    "ejemplo": 1,
+    "titulo": "Un día más",
+    "dado": { "visitas": ["2026-03-02..2026-03-05"] },
+    "cuando": [{ "el": "2026-03-06", "accion": "registrar visita" }],
+    "entonces": { "el": "2026-03-06", "racha": 5, "mensaje": "5 días seguidos" }
+  },
+  {
+    "ejemplo": 2,
+    "titulo": "Hoy todavía no ha venido",
+    "dado": { "visitas": ["2026-03-02..2026-03-05"] },
+    "cuando": [],
+    "entonces": { "el": "2026-03-06", "racha": 4, "mensaje": "4 días seguidos" }
+  },
+  {
+    "ejemplo": 3,
+    "titulo": "Faltó ayer",
+    "dado": { "visitas": ["2026-03-02..2026-03-04"] },
+    "cuando": [],
+    "entonces": { "el": "2026-03-06", "racha": 0, "mensaje": "Empieza tu racha hoy" }
+  },
+  {
+    "ejemplo": 4,
+    "titulo": "Vuelve después de faltar",
+    "dado": { "visitas": ["2026-03-02..2026-03-04"] },
+    "cuando": [{ "el": "2026-03-06", "accion": "registrar visita" }],
+    "entonces": { "el": "2026-03-06", "racha": 1, "mensaje": "1 día seguido" }
+  },
+  {
+    "ejemplo": 5,
+    "titulo": "Nunca ha venido",
+    "dado": { "visitas": [] },
+    "cuando": [],
+    "entonces": { "el": "2026-03-06", "racha": 0, "mensaje": "Empieza tu racha hoy" }
+  },
+  {
+    "ejemplo": 6,
+    "titulo": "Dos visitas el mismo día",
+    "dado": { "visitas": ["2026-03-02..2026-03-05"] },
+    "cuando": [
+      { "el": "2026-03-06T08:00+01:00", "accion": "registrar visita" },
+      { "el": "2026-03-06T19:30+01:00", "accion": "registrar visita" }
+    ],
+    "entonces": { "el": "2026-03-06", "racha": 5 }
+  },
+  {
+    "ejemplo": 7,
+    "titulo": "Antes y después de medianoche",
+    "dado": { "visitas": [] },
+    "cuando": [
+      { "el": "2026-03-05T23:55+01:00", "accion": "registrar visita" },
+      { "el": "2026-03-06T00:05+01:00", "accion": "registrar visita" }
+    ],
+    "entonces": { "el": "2026-03-06", "racha": 2 }
+  },
+  {
+    "ejemplo": 8,
+    "titulo": "Llega a la semana",
+    "dado": { "visitas": ["2026-03-02..2026-03-07"] },
+    "cuando": [{ "el": "2026-03-08", "accion": "registrar visita" }],
+    "entonces": { "el": "2026-03-08", "racha": 7, "felicitacion": "¡Enhorabuena, una semana entera!" }
+  },
+  {
+    "ejemplo": 9,
+    "titulo": "Una racha muy larga",
+    "dado": { "visitas": ["2025-01-01..2026-03-05"] },
+    "cuando": [{ "el": "2026-03-06", "accion": "registrar visita" }],
+    "entonces": { "el": "2026-03-06", "racha": 430, "mensaje": "430 días seguidos", "felicitacion": null }
+  }
+]
