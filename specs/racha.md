@@ -10,7 +10,8 @@
 - **Para quién:** cualquier socio, al abrir GymApp antes o después de entrenar.
 - **Cómo sabremos que funciona:** la retención mensual sube un 3 %.
 - **Fuera de alcance:** avisos en el móvil, clasificación entre socios, apuntar visitas
-  de días pasados, días de margen y congelar la racha.
+  de días pasados y días de margen. Congelar la racha tiene su propia spec,
+  [`congelar-racha.md`](congelar-racha.md).
 
 ## 2. Wireframes
 
@@ -59,7 +60,8 @@ Las pruebas están en [`tests/spec/racha.json`](../tests/spec/racha.json).
    gimnasios, no un plazo de 24 horas. (Ejemplo 7)
 3. **Un día cuenta una sola vez**, aunque haya varias visitas. (Ejemplo 6)
 4. **El día de hoy no rompe la racha** hasta que se acaba. (Ejemplo 2)
-5. **Faltar un día la rompe:** vuelve a 0, y a 1 con la siguiente visita. (Ejemplos 3 y 4)
+5. **Faltar un día la rompe:** vuelve a 0, y a 1 con la siguiente visita. Los días congelados
+   son la excepción. (Ejemplos 3 y 4)
 6. **Sin racha se invita a empezar**, sea porque se rompió o porque nunca hubo. (Ejemplos
    3 y 5)
 7. **Se felicita una vez, el día que se llega a siete.** (Ejemplos 8 y 9)
@@ -69,7 +71,7 @@ Las pruebas están en [`tests/spec/racha.json`](../tests/spec/racha.json).
 1. La racha DEBE ser un número entero que nunca baja de 0.
 2. CUANDO el socio registra su primera visita del día, la app DEBE sumar 1 a la racha.
 3. SI el socio ya tiene una visita hoy, ENTONCES la app NO DEBE volver a sumar.
-4. CUANDO acaba un día sin visita, la app DEBE dejar la racha en 0.
+4. CUANDO acaba un día sin visita y sin congelar, la app DEBE dejar la racha en 0.
 5. MIENTRAS la racha sea 0, la app DEBE mostrar "Empieza tu racha hoy" en vez del número.
 6. CUANDO la racha llega a 7, la app DEBE felicitar al socio durante ese día.
 

@@ -45,6 +45,15 @@ Los textos para personas van en castellano y el código en inglés.
 4. Todo se puede usar con el teclado y con lector de pantalla, y ningún texto baja de 18 px.
 5. Un rechazo se explica en la pantalla: qué ha pasado y qué se puede hacer.
 
+## Lo que hemos aprendido
+
+- Cambiar `data/demo.json` no se nota hasta que se borra `data/gymapp.json`: los socios de
+  ejemplo solo se copian la primera vez.
+- Lo que se añada a un socio tiene que poder faltar al leer el fichero, porque ya hay ficheros
+  guardados sin ese dato (`src/store.ts`).
+- En la pantalla, "te quedan 2 días de 2026" se entiende como lo que le queda al año. El saldo
+  dice siempre para qué es: "te quedan 2 días para congelar en 2026".
+
 ## Lo que no se toca sin preguntar
 
 - Un ejemplo de `tests/spec/` para que una prueba pase. Si el ejemplo está mal, primero

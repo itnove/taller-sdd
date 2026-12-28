@@ -1,6 +1,6 @@
 # Congelar la racha
 
-> **Estado:** aprobada
+> **Estado:** vigente, detrás del interruptor `freezeStreak`
 > **Decide qué se construye:** Nuria, Product Owner de GymApp, 2026-12-28
 
 Sale de la idea [`ideas/congelar-racha.md`](../ideas/congelar-racha.md) y amplía la spec
