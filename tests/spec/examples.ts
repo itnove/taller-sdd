@@ -8,6 +8,8 @@ import { memoryStore } from '../../src/store.ts';
 export interface Example {
   ejemplo: number;
   titulo: string;
+  /** The example is agreed, but the code that makes it true has not been written yet. */
+  pendiente?: true;
   dado: {
     /** Days ("2026-03-02") or ranges with both ends included ("2026-03-02..2026-03-05"). */
     visitas: string[];

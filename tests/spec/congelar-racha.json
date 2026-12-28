@@ -1,0 +1,182 @@
+[
+  {
+    "ejemplo": 1,
+    "titulo": "Vuelve y la racha sigue",
+    "pendiente": true,
+    "dado": { "visitas": ["2026-07-27..2026-07-31"] },
+    "cuando": [
+      { "el": "2026-07-31", "accion": "congelar", "desde": "2026-08-01", "hasta": "2026-08-04" },
+      { "el": "2026-08-05", "accion": "registrar visita" }
+    ],
+    "entonces": { "el": "2026-08-05", "racha": 6, "saldo": {"2026": 3} }
+  },
+  {
+    "ejemplo": 2,
+    "titulo": "Mientras está congelada",
+    "pendiente": true,
+    "dado": { "visitas": ["2026-07-27..2026-07-31"] },
+    "cuando": [
+      { "el": "2026-07-31", "accion": "congelar", "desde": "2026-08-01", "hasta": "2026-08-04" }
+    ],
+    "entonces": { "el": "2026-08-03", "racha": 5, "mensaje": "5 días seguidos" }
+  },
+  {
+    "ejemplo": 3,
+    "titulo": "Al acabar no hay margen",
+    "pendiente": true,
+    "dado": { "visitas": ["2026-07-27..2026-07-31"] },
+    "cuando": [
+      { "el": "2026-07-31", "accion": "congelar", "desde": "2026-08-01", "hasta": "2026-08-04" }
+    ],
+    "entonces": { "el": "2026-08-06", "racha": 0, "mensaje": "Empieza tu racha hoy" }
+  },
+  {
+    "ejemplo": 4,
+    "titulo": "No arregla una racha rota",
+    "pendiente": true,
+    "dado": { "visitas": ["2026-07-27..2026-07-29"] },
+    "cuando": [
+      { "el": "2026-07-31", "accion": "congelar", "desde": "2026-07-31", "hasta": "2026-08-04" }
+    ],
+    "entonces": { "el": "2026-08-01", "racha": 0, "mensaje": "Empieza tu racha hoy", "saldo": {"2026": 2} }
+  },
+  {
+    "ejemplo": 5,
+    "titulo": "Gasta los siete días",
+    "pendiente": true,
+    "dado": { "visitas": ["2026-07-27..2026-07-31"] },
+    "cuando": [
+      { "el": "2026-07-31", "accion": "congelar", "desde": "2026-08-01", "hasta": "2026-08-07" }
+    ],
+    "entonces": { "el": "2026-07-31", "saldo": {"2026": 0}, "congelaciones": ["2026-08-01..2026-08-07"] }
+  },
+  {
+    "ejemplo": 6,
+    "titulo": "Pide más de los que le quedan",
+    "pendiente": true,
+    "dado": { "visitas": ["2026-07-27..2026-07-31"], "congelaciones": ["2026-03-02..2026-03-05"] },
+    "cuando": [
+      { "el": "2026-07-31", "accion": "congelar", "desde": "2026-08-01", "hasta": "2026-08-04" }
+    ],
+    "entonces": { "el": "2026-07-31", "rechazo": "Has pedido 4 días de 2026 y te quedan 3.", "saldo": {"2026": 3}, "congelaciones": ["2026-03-02..2026-03-05"] }
+  },
+  {
+    "ejemplo": 7,
+    "titulo": "Congela desde hoy",
+    "pendiente": true,
+    "dado": { "visitas": ["2026-07-27..2026-07-30"] },
+    "cuando": [
+      { "el": "2026-07-31", "accion": "congelar", "desde": "2026-07-31", "hasta": "2026-08-02" }
+    ],
+    "entonces": { "el": "2026-08-03", "racha": 4, "saldo": {"2026": 4} }
+  },
+  {
+    "ejemplo": 8,
+    "titulo": "Congela hoy habiendo venido",
+    "pendiente": true,
+    "dado": { "visitas": ["2026-07-27..2026-07-31"] },
+    "cuando": [
+      { "el": "2026-07-31", "accion": "congelar", "desde": "2026-07-31", "hasta": "2026-08-02" }
+    ],
+    "entonces": { "el": "2026-07-31", "racha": 5, "saldo": {"2026": 5} }
+  },
+  {
+    "ejemplo": 9,
+    "titulo": "Pide desde ayer",
+    "pendiente": true,
+    "dado": { "visitas": ["2026-07-27..2026-07-31"] },
+    "cuando": [
+      { "el": "2026-07-31", "accion": "congelar", "desde": "2026-07-30", "hasta": "2026-08-02" }
+    ],
+    "entonces": { "el": "2026-07-31", "rechazo": "Solo puedes congelar desde hoy en adelante.", "saldo": {"2026": 7}, "congelaciones": [] }
+  },
+  {
+    "ejemplo": 10,
+    "titulo": "Las fechas están al revés",
+    "pendiente": true,
+    "dado": { "visitas": ["2026-07-27..2026-07-31"] },
+    "cuando": [
+      { "el": "2026-07-31", "accion": "congelar", "desde": "2026-08-04", "hasta": "2026-08-01" }
+    ],
+    "entonces": { "el": "2026-07-31", "rechazo": "El último día no puede ser anterior al primero.", "saldo": {"2026": 7}, "congelaciones": [] }
+  },
+  {
+    "ejemplo": 11,
+    "titulo": "Se pisa con otra",
+    "pendiente": true,
+    "dado": { "visitas": ["2026-07-27..2026-07-31"], "congelaciones": ["2026-08-01..2026-08-04"] },
+    "cuando": [
+      { "el": "2026-07-31", "accion": "congelar", "desde": "2026-08-04", "hasta": "2026-08-06" }
+    ],
+    "entonces": { "el": "2026-07-31", "rechazo": "Ya tienes congelado alguno de esos días.", "saldo": {"2026": 3}, "congelaciones": ["2026-08-01..2026-08-04"] }
+  },
+  {
+    "ejemplo": 12,
+    "titulo": "Una detrás de otra",
+    "pendiente": true,
+    "dado": { "visitas": ["2026-07-27..2026-07-31"], "congelaciones": ["2026-08-01..2026-08-03"] },
+    "cuando": [
+      { "el": "2026-07-31", "accion": "congelar", "desde": "2026-08-04", "hasta": "2026-08-05" }
+    ],
+    "entonces": { "el": "2026-07-31", "saldo": {"2026": 2}, "congelaciones": ["2026-08-01..2026-08-03", "2026-08-04..2026-08-05"] }
+  },
+  {
+    "ejemplo": 13,
+    "titulo": "Viene un día congelado",
+    "pendiente": true,
+    "dado": { "visitas": ["2026-07-27..2026-07-31"], "congelaciones": ["2026-08-01..2026-08-04"] },
+    "cuando": [
+      { "el": "2026-08-02", "accion": "registrar visita" }
+    ],
+    "entonces": { "el": "2026-08-02", "racha": 6, "saldo": {"2026": 4} }
+  },
+  {
+    "ejemplo": 14,
+    "titulo": "Cancela antes de empezar",
+    "pendiente": true,
+    "dado": { "visitas": ["2026-07-27..2026-07-31"], "congelaciones": ["2026-08-01..2026-08-04"] },
+    "cuando": [
+      { "el": "2026-07-31", "accion": "quitar congelación", "desde": "2026-08-01" }
+    ],
+    "entonces": { "el": "2026-07-31", "saldo": {"2026": 7}, "congelaciones": [] }
+  },
+  {
+    "ejemplo": 15,
+    "titulo": "La termina antes",
+    "pendiente": true,
+    "dado": { "visitas": ["2026-07-27..2026-07-31"], "congelaciones": ["2026-08-01..2026-08-07"] },
+    "cuando": [
+      { "el": "2026-08-03", "accion": "quitar congelación", "desde": "2026-08-01" },
+      { "el": "2026-08-04", "accion": "registrar visita" }
+    ],
+    "entonces": { "el": "2026-08-04", "racha": 6, "saldo": {"2026": 4}, "congelaciones": ["2026-08-01..2026-08-03"] }
+  },
+  {
+    "ejemplo": 16,
+    "titulo": "Vacaciones de fin de año",
+    "pendiente": true,
+    "dado": { "visitas": ["2026-12-25..2026-12-29"] },
+    "cuando": [
+      { "el": "2026-12-29", "accion": "congelar", "desde": "2026-12-30", "hasta": "2027-01-03" }
+    ],
+    "entonces": { "el": "2026-12-29", "saldo": {"2026": 5, "2027": 4} }
+  },
+  {
+    "ejemplo": 17,
+    "titulo": "Fin de año sin días bastantes",
+    "pendiente": true,
+    "dado": { "visitas": ["2026-12-25..2026-12-29"], "congelaciones": ["2026-06-01..2026-06-06"] },
+    "cuando": [
+      { "el": "2026-12-29", "accion": "congelar", "desde": "2026-12-30", "hasta": "2027-01-03" }
+    ],
+    "entonces": { "el": "2026-12-29", "rechazo": "Has pedido 2 días de 2026 y te queda 1.", "saldo": {"2026": 1, "2027": 7}, "congelaciones": ["2026-06-01..2026-06-06"] }
+  },
+  {
+    "ejemplo": 18,
+    "titulo": "Con el interruptor apagado",
+    "pendiente": true,
+    "dado": { "visitas": ["2026-07-27..2026-07-31"], "congelaciones": ["2026-08-01..2026-08-04"], "interruptor": "apagado" },
+    "cuando": [],
+    "entonces": { "el": "2026-08-03", "racha": 0, "mensaje": "Empieza tu racha hoy" }
+  }
+]
