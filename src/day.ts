@@ -44,6 +44,11 @@ export function longDate(value: Day): string {
   return format(value, { weekday: 'long', day: 'numeric', month: 'long' });
 }
 
+/** "6 de marzo" */
+export function shortDate(value: Day): string {
+  return format(value, { day: 'numeric', month: 'long' });
+}
+
 /** "V" for Friday, "X" for Wednesday. */
 export function weekdayLetter(value: Day): string {
   return format(value, { weekday: 'narrow' });

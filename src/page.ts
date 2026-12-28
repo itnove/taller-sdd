@@ -1,13 +1,26 @@
-import { longDate, weekdayLetter } from './day.ts';
-import type { DayState, HomeView } from './gymapp.ts';
+import { longDate, shortDate, weekdayLetter } from './day.ts';
+import type { Freeze } from './freeze.ts';
+import type { DayState, FreezingView, HomeView } from './gymapp.ts';
 
 const STATE_TEXT: Record<DayState, { mark: string; text: string }> = {
   visited: { mark: '✓', text: 'viniste' },
+  frozen: { mark: '*', text: 'congelado' },
   missed: { mark: '·', text: 'no viniste' },
   open: { mark: '?', text: 'hoy, todavía sin visita' },
 };
 
-export function homePage(home: HomeView, members: readonly { id: string; name: string }[]): string {
+/** What the member had asked for and why it could not be done. */
+export interface RejectedRequest {
+  readonly reason: string;
+  readonly start: string;
+  readonly end: string;
+}
+
+export function homePage(
+  home: HomeView,
+  members: readonly { id: string; name: string }[],
+  rejected?: RejectedRequest,
+): string {
   return layout(
     `Racha de ${home.name}`,
     `
@@ -17,6 +30,7 @@ export function homePage(home: HomeView, members: readonly { id: string; name: s
       <p class="today">Hoy es ${longDate(home.today)}</p>
     </header>
     ${streakCard(home)}
+    ${home.freezing ? freezeCard(home, home.freezing, rejected) : ''}
     ${membersNav(home.memberId, members)}`,
   );
 }
@@ -30,6 +44,7 @@ function streakCard(home: HomeView): string {
         <span>${home.message.replace(/^\d+ /, '')}</span>
       </p>
       ${home.celebration ? `<p class="celebration">${home.celebration}</p>` : ''}
+      ${home.freezing?.frozenUntil ? `<p class="frozen-note">Congelada hasta el ${shortDate(home.freezing.frozenUntil)}.${home.visitedToday ? '' : ' Si vienes, la visita cuenta igual.'}</p>` : ''}
       <ol class="days" aria-label="Últimos siete días">${home.lastDays.map(dayItem).join('')}</ol>
       ${
         home.visitedToday
@@ -40,6 +55,47 @@ function streakCard(home: HomeView): string {
       </form>`
       }
     </section>`;
+}
+
+function freezeCard(home: HomeView, freezing: FreezingView, rejected?: RejectedRequest): string {
+  const member = `<input type="hidden" name="socio" value="${escape(home.memberId)}">`;
+  const items = freezing.freezes.map(
+    (freeze) => `<li>
+          <span>${rangeText(freeze)}</span>
+          ${
+            freeze.undo
+              ? `<form method="post" action="/congelaciones/quitar">
+            ${member}<input type="hidden" name="desde" value="${freeze.start}">
+            <button class="secondary">${freeze.undo === 'cancel' ? 'Cancelar' : 'Terminar hoy'}</button>
+          </form>`
+              : ''
+          }
+        </li>`,
+  );
+
+  return `
+    <section class="card" aria-labelledby="freeze-title">
+      <h2 id="freeze-title">Congelar la racha</h2>
+      ${freezing.balances.map(({ year, left }) => `<p class="balance">${balanceText(year, left)}</p>`).join('')}
+      ${items.length > 0 ? `<ul class="freezes">${items.join('')}</ul>` : ''}
+      ${rejected ? `<p class="rejected" role="alert">${escape(rejected.reason)}</p>` : ''}
+      <form method="post" action="/congelaciones">
+        ${member}
+        <label>Primer día <input type="date" name="desde" min="${home.today}" value="${escape(rejected?.start ?? '')}" required></label>
+        <label>Último día <input type="date" name="hasta" min="${home.today}" value="${escape(rejected?.end ?? '')}" required></label>
+        <button>Congelar</button>
+      </form>
+    </section>`;
+}
+
+function balanceText(year: number, left: number): string {
+  return left === 1 ? `Te queda 1 día para congelar en ${year}` : `Te quedan ${left} días para congelar en ${year}`;
+}
+
+function rangeText({ start, end }: Freeze): string {
+  if (start === end) return `El ${shortDate(start)}`;
+  const sameMonth = start.slice(0, 7) === end.slice(0, 7);
+  return `Del ${sameMonth ? Number(start.slice(8)) : shortDate(start)} al ${shortDate(end)}`;
 }
 
 function dayItem({ day, state }: HomeView['lastDays'][number]): string {

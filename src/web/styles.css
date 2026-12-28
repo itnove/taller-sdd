@@ -57,6 +57,7 @@ a { color: var(--green); }
   border-radius: 0.5rem;
 }
 .days .visited b { background: var(--green); border-color: var(--green); color: #fff; }
+.days .frozen b { background: var(--green-soft); border-color: var(--green); }
 .days .open b { border-style: dashed; border-color: var(--green); }
 
 button {
@@ -80,6 +81,47 @@ button:hover { background: #17613a; }
   border-radius: 0.7rem;
   font-weight: 700;
   text-align: center;
+}
+
+.frozen-note { text-align: center; }
+.balance { margin: 0 0 0.5rem; }
+
+.freezes { margin: 1rem 0; padding: 0; border-top: 1px solid var(--line); list-style: none; }
+.freezes li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+button.secondary { width: auto; padding: 0.4rem 1rem; background: var(--card); color: var(--green); }
+button.secondary:hover { background: var(--green-soft); }
+
+label { display: block; margin-bottom: 0.9rem; font-weight: 600; }
+input[type='date'] {
+  display: block;
+  width: 100%;
+  min-height: 3rem;
+  margin-top: 0.25rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--card);
+  border: 1px solid #8b938d;
+  border-radius: 0.6rem;
+  color: var(--ink);
+  font: inherit;
+}
+
+.rejected {
+  margin-top: 1rem;
+  padding: 0.7rem 1rem;
+  background: var(--warn-soft);
+  border-left: 4px solid var(--warn);
+  border-radius: 0.4rem;
+  color: var(--warn);
+  font-weight: 600;
 }
 
 nav h2 { color: var(--soft); font-size: 1.15rem; font-weight: 600; }

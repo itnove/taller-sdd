@@ -51,13 +51,18 @@ interface DemoMember {
   name: string;
   /** How many days ago each visit was, so that the demo never gets old. */
   visitsDaysAgo: number[];
+  /** First and last day of each freeze, counted from today: -1 is yesterday and 1 is tomorrow. */
+  freezesFromToday?: [number, number][];
 }
 
 export function demoMembers(json: string, today: Day): Member[] {
-  return (JSON.parse(json) as DemoMember[]).map(({ id, name, visitsDaysAgo }) => ({
+  return (JSON.parse(json) as DemoMember[]).map(({ id, name, visitsDaysAgo, freezesFromToday = [] }) => ({
     id,
     name,
     visits: visitsDaysAgo.map((daysAgo) => addDays(today, -daysAgo)),
-    freezes: [],
+    freezes: freezesFromToday.map(([start, end]) => ({
+      start: addDays(today, start),
+      end: addDays(today, end),
+    })),
   }));
 }

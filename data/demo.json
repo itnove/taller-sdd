@@ -2,5 +2,6 @@
   { "id": "marta", "name": "Marta", "visitsDaysAgo": [4, 3, 2, 1] },
   { "id": "omar", "name": "Omar", "visitsDaysAgo": [] },
   { "id": "lucia", "name": "Lucía", "visitsDaysAgo": [6, 5, 4, 3, 2, 1] },
-  { "id": "ivan", "name": "Iván", "visitsDaysAgo": [5, 4, 3, 2] }
+  { "id": "ivan", "name": "Iván", "visitsDaysAgo": [5, 4, 3, 2] },
+  { "id": "carla", "name": "Carla", "visitsDaysAgo": [6, 5, 4, 3], "freezesFromToday": [[-2, 2]] }
 ]

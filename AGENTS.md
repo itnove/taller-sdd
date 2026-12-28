@@ -14,8 +14,15 @@ lo leen las personas y los agentes antes de cambiar nada.
 - `specs/`: qué hace el producto. Una spec por funcionalidad. Si está vigente, manda.
 - `tests/spec/`: los ejemplos de cada spec, como datos que se ejecutan como pruebas.
 - `src/streak.ts`: las reglas de la racha, sin fechas del sistema ni ficheros.
+- `src/freeze.ts`: las reglas de congelar la racha, igual de aisladas.
 - `src/gymapp.ts`: lo que un socio puede hacer. `src/page.ts` lo enseña y `src/server.ts` lo sirve.
 - `docs/decisiones/`: por qué está hecho así.
+
+## Interruptores
+
+Lo nuevo se integra apagado. En `flags.json`, cambia `freezeStreak` a `true` y recarga la
+página: no hace falta reiniciar. Encenderlo para los socios lo decide negocio, no quien
+integra el código.
 
 ## Palabras del negocio
 
@@ -24,6 +31,8 @@ lo leen las personas y los agentes antes de cambiar nada.
 | socio | `member` |
 | visita (o check-in) | `visit` |
 | racha | `streak` |
+| congelación | `freeze` |
+| saldo (días que quedan por congelar en un año) | `balance` |
 | día (de calendario, en la hora de los gimnasios) | `Day` |
 
 Los textos para personas van en castellano y el código en inglés.

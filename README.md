@@ -36,6 +36,13 @@ Lee [`AGENTS.md`](AGENTS.md), crea tu rama y recorre los cinco pasos con
 - Para volver a los datos del principio, borra `data/gymapp.json` y arranca otra vez. Las
   visitas de ejemplo se calculan con la fecha del primer arranque.
 
+### En esta rama
+
+Estás en `solucion`, con la congelación ya construida y **apagada**. Para verla, cambia
+`freezeStreak` a `true` en `flags.json` y recarga la página. Carla, una de las socias de
+ejemplo, tiene la racha congelada hoy. Si ya habías arrancado la app en `main`, borra antes
+`data/gymapp.json`.
+
 ## Los pasos y dónde está cada uno resuelto
 
 La rama [`solucion`](https://github.com/itnove/taller-sdd/commits/solucion) tiene un commit

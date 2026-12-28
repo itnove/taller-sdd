@@ -1,6 +1,6 @@
 import { addDays, dayAt, yearOf, type Day } from './day.ts';
 import type { Flags } from './flags.ts';
-import { balance, canUndo, isFrozen, rejection, undo, type Freeze } from './freeze.ts';
+import { balance, canUndo, hasStarted, isFrozen, rejection, undo, type Freeze } from './freeze.ts';
 import type { Member, Store } from './store.ts';
 import { celebration, currentStreak, streakMessage } from './streak.ts';
 
@@ -20,9 +20,13 @@ export interface HomeView {
 export interface FreezingView {
   /** This year, and any later one with days already asked for. */
   readonly balances: readonly { year: number; left: number }[];
+  /** Last day of the freeze that covers today. */
+  readonly frozenUntil: Day | undefined;
+  /** The ones that have not finished yet, in order. */
+  readonly freezes: readonly (Freeze & { undo: 'cancel' | 'end' | undefined })[];
 }
 
-export type DayState = 'visited' | 'missed' | 'open';
+export type DayState = 'visited' | 'frozen' | 'missed' | 'open';
 
 /** What happened with a request: accepted, or the reason why not, in words for the member. */
 export type Outcome = { ok: true } | { ok: false; reason: string };
@@ -52,6 +56,7 @@ export class GymApp {
 
     const stateOf = (day: Day): DayState => {
       if (visits.has(day)) return 'visited';
+      if (frozen(day)) return 'frozen';
       return day === today ? 'open' : 'missed';
     };
 
@@ -128,5 +133,16 @@ function freezingView(freezes: readonly Freeze[], visits: ReadonlySet<Day>, toda
   const thisYear = yearOf(today);
   const later = freezes.map(({ end }) => yearOf(end)).filter((year) => year > thisYear);
   const years = [thisYear, ...new Set(later)].sort((a, b) => a - b);
-  return { balances: years.map((year) => ({ year, left: balance(freezes, visits, year) })) };
+  return {
+    balances: years.map((year) => ({ year, left: balance(freezes, visits, year) })),
+    frozenUntil: freezes.find((freeze) => isFrozen([freeze], today))?.end,
+    freezes: freezes
+      .filter(({ end }) => end >= today)
+      .map((freeze) => ({ ...freeze, undo: undoKind(freeze, today) })),
+  };
+}
+
+function undoKind(freeze: Freeze, today: Day): 'cancel' | 'end' | undefined {
+  if (!canUndo(freeze, today)) return undefined;
+  return hasStarted(freeze, today) ? 'end' : 'cancel';
 }

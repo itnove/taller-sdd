@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from 'node:http';
-import { UnknownMember, type GymApp } from './gymapp.ts';
+import { parseDay } from './day.ts';
+import { UnknownMember, type GymApp, type Outcome } from './gymapp.ts';
 import { homePage, messagePage } from './page.ts';
 
 const STYLES = new URL('./web/styles.css', import.meta.url);
@@ -32,6 +33,24 @@ async function handle(app: GymApp, request: IncomingMessage, response: ServerRes
       app.registerVisit(memberId);
       return backToHome(response, memberId);
     }
+    case 'POST /congelaciones': {
+      const form = await readForm(request);
+      const start = parseDay(form.get('desde') ?? '');
+      const end = parseDay(form.get('hasta') ?? '');
+      const outcome: Outcome =
+        start && end
+          ? app.freezeStreak(form.get('socio') ?? '', { start, end })
+          : { ok: false, reason: 'Elige el primer día y el último.' };
+      return answer(app, response, form, outcome);
+    }
+    case 'POST /congelaciones/quitar': {
+      const form = await readForm(request);
+      const start = parseDay(form.get('desde') ?? '');
+      const outcome: Outcome = start
+        ? app.undoFreeze(form.get('socio') ?? '', start)
+        : { ok: false, reason: 'No encontramos esa congelación.' };
+      return answer(app, response, form, outcome);
+    }
     case 'GET /styles.css':
       response.writeHead(200, { 'content-type': 'text/css; charset=utf-8' });
       response.end(readFileSync(STYLES));
@@ -39,6 +58,21 @@ async function handle(app: GymApp, request: IncomingMessage, response: ServerRes
     default:
       return html(response, 404, messagePage('Esta página no existe', 'Puede que el enlace esté mal escrito.'));
   }
+}
+
+/** Accepted: back to the page. Rejected: the same page, with the reason and what they had written. */
+function answer(app: GymApp, response: ServerResponse, form: URLSearchParams, outcome: Outcome): void {
+  const memberId = form.get('socio') ?? '';
+  if (outcome.ok) return backToHome(response, memberId);
+
+  const home = app.home(memberId);
+  if (!home.freezing) return html(response, 404, messagePage('Todavía no se puede', outcome.reason));
+  const rejected = {
+    reason: outcome.reason,
+    start: form.get('desde') ?? '',
+    end: form.get('hasta') ?? '',
+  };
+  html(response, 422, homePage(home, app.members(), rejected));
 }
 
 async function readForm(request: IncomingMessage): Promise<URLSearchParams> {
