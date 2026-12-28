@@ -1,10 +1,12 @@
 import { existsSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
-import { addDays, day, type Day } from './day.ts';
+import { addDays, type Day } from './day.ts';
+import type { Freeze } from './freeze.ts';
 
 export interface Member {
   readonly id: string;
   readonly name: string;
   readonly visits: readonly Day[];
+  readonly freezes: readonly Freeze[];
 }
 
 export interface Store {
@@ -30,7 +32,8 @@ export function fileStore(path: string, demoPath: string, today: Day): Store {
   };
   if (!existsSync(path)) write(demoMembers(readFileSync(demoPath, 'utf8'), today));
 
-  const store = memoryStore(JSON.parse(readFileSync(path, 'utf8')) as Member[]);
+  const saved = JSON.parse(readFileSync(path, 'utf8')) as SavedMember[];
+  const store = memoryStore(saved.map((member) => ({ ...member, freezes: member.freezes ?? [] })));
   return {
     members: store.members,
     save: (member) => {
@@ -39,6 +42,9 @@ export function fileStore(path: string, demoPath: string, today: Day): Store {
     },
   };
 }
+
+/** Files written before freezes existed do not have them. */
+type SavedMember = Omit<Member, 'freezes'> & Partial<Pick<Member, 'freezes'>>;
 
 interface DemoMember {
   id: string;
@@ -51,6 +57,7 @@ export function demoMembers(json: string, today: Day): Member[] {
   return (JSON.parse(json) as DemoMember[]).map(({ id, name, visitsDaysAgo }) => ({
     id,
     name,
-    visits: visitsDaysAgo.map((daysAgo) => day(addDays(today, -daysAgo))),
+    visits: visitsDaysAgo.map((daysAgo) => addDays(today, -daysAgo)),
+    freezes: [],
   }));
 }

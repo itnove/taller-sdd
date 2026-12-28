@@ -2,6 +2,7 @@ import type { AddressInfo } from 'node:net';
 import type { Server } from 'node:http';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { day } from '../src/day.ts';
+import { ALL_OFF } from '../src/flags.ts';
 import { GymApp } from '../src/gymapp.ts';
 import { gymServer } from '../src/server.ts';
 import { memoryStore } from '../src/store.ts';
@@ -11,10 +12,10 @@ let base: string;
 
 beforeEach(async () => {
   const store = memoryStore([
-    { id: 'marta', name: 'Marta', visits: [day('2026-03-04'), day('2026-03-05')] },
-    { id: 'raro', name: '<b>Raro</b>', visits: [] },
+    { id: 'marta', name: 'Marta', visits: [day('2026-03-04'), day('2026-03-05')], freezes: [] },
+    { id: 'raro', name: '<b>Raro</b>', visits: [], freezes: [] },
   ]);
-  server = gymServer(new GymApp(store, () => new Date('2026-03-06T12:00:00Z')));
+  server = gymServer(new GymApp(store, () => new Date('2026-03-06T12:00:00Z'), () => ALL_OFF));
   await new Promise<void>((ready) => server.listen(0, '127.0.0.1', ready));
   base = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
 });

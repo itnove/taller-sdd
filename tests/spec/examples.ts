@@ -1,7 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { expect } from 'vitest';
 import { addDays, day, type Day } from '../../src/day.ts';
-import { GymApp } from '../../src/gymapp.ts';
+import { balance, type Freeze } from '../../src/freeze.ts';
+import { GymApp, type Outcome } from '../../src/gymapp.ts';
 import { memoryStore } from '../../src/store.ts';
 
 /** One row of section 3 of a spec. The keys are in Spanish because product reads this file too. */
@@ -13,6 +14,9 @@ export interface Example {
   dado: {
     /** Days ("2026-03-02") or ranges with both ends included ("2026-03-02..2026-03-05"). */
     visitas: string[];
+    congelaciones?: string[];
+    /** Encendido, si no se dice otra cosa. */
+    interruptor?: 'apagado';
   };
   cuando: Step[];
   entonces: {
@@ -21,14 +25,19 @@ export interface Example {
     mensaje?: string;
     /** null: there must be none. */
     felicitacion?: string | null;
+    /** Days left in each year. */
+    saldo?: Record<string, number>;
+    /** All the freezes that are kept, past ones included. */
+    congelaciones?: string[];
+    /** What the member is told when the last action is rejected. Without it, nothing may be. */
+    rechazo?: string;
   };
 }
 
-interface Step {
-  /** A day, or a moment with its time zone when the time matters. */
-  el: string;
-  accion: 'registrar visita';
-}
+/** "el" is a day, or a moment with its time zone when the time matters. */
+type Step =
+  | { el: string; accion: 'registrar visita' }
+  | { el: string; accion: 'congelar'; desde: string; hasta: string };
 
 const MEMBER = 'nuria-prueba';
 
@@ -48,13 +57,17 @@ export function examplesInSpec(spec: string): { ejemplo: number; titulo: string 
 
 export function runExample({ dado, cuando, entonces }: Example): void {
   let now = new Date(0);
-  const store = memoryStore([{ id: MEMBER, name: 'Prueba', visits: dado.visitas.flatMap(days) }]);
-  const app = new GymApp(store, () => now);
+  const visits = dado.visitas.flatMap(days);
+  const freezes = (dado.congelaciones ?? []).map(freeze);
+  const store = memoryStore([{ id: MEMBER, name: 'Prueba', visits, freezes }]);
+  const app = new GymApp(store, () => now, () => ({ freezeStreak: dado.interruptor !== 'apagado' }));
 
+  let outcome: Outcome = { ok: true };
   for (const step of cuando) {
     now = instant(step.el);
-    app.registerVisit(MEMBER);
+    outcome = act(app, step);
   }
+  expect(outcome.ok ? undefined : outcome.reason, 'rechazo').toBe(entonces.rechazo);
 
   now = instant(entonces.el);
   const home = app.home(MEMBER);
@@ -63,6 +76,28 @@ export function runExample({ dado, cuando, entonces }: Example): void {
   if (entonces.felicitacion !== undefined) {
     expect(home.celebration ?? null, 'felicitación').toBe(entonces.felicitacion);
   }
+  const kept = store.members()[0]!.freezes;
+  for (const [year, left] of Object.entries(entonces.saldo ?? {})) {
+    expect(balance(kept, new Set(store.members()[0]!.visits), Number(year)), `saldo ${year}`).toBe(left);
+  }
+  if (entonces.congelaciones) {
+    expect(kept, 'congelaciones').toEqual(entonces.congelaciones.map(freeze));
+  }
+}
+
+function act(app: GymApp, step: Step): Outcome {
+  switch (step.accion) {
+    case 'registrar visita':
+      app.registerVisit(MEMBER);
+      return { ok: true };
+    case 'congelar':
+      return app.freezeStreak(MEMBER, { start: day(step.desde), end: day(step.hasta) });
+  }
+}
+
+function freeze(range: string): Freeze {
+  const [start, end = start] = range.split('..');
+  return { start: day(start!), end: day(end!) };
 }
 
 function instant(text: string): Date {

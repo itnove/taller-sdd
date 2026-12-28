@@ -43,7 +43,6 @@
   {
     "ejemplo": 5,
     "titulo": "Gasta los siete días",
-    "pendiente": true,
     "dado": { "visitas": ["2026-07-27..2026-07-31"] },
     "cuando": [
       { "el": "2026-07-31", "accion": "congelar", "desde": "2026-08-01", "hasta": "2026-08-07" }
@@ -53,7 +52,6 @@
   {
     "ejemplo": 6,
     "titulo": "Pide más de los que le quedan",
-    "pendiente": true,
     "dado": { "visitas": ["2026-07-27..2026-07-31"], "congelaciones": ["2026-03-02..2026-03-05"] },
     "cuando": [
       { "el": "2026-07-31", "accion": "congelar", "desde": "2026-08-01", "hasta": "2026-08-04" }
@@ -73,7 +71,6 @@
   {
     "ejemplo": 8,
     "titulo": "Congela hoy habiendo venido",
-    "pendiente": true,
     "dado": { "visitas": ["2026-07-27..2026-07-31"] },
     "cuando": [
       { "el": "2026-07-31", "accion": "congelar", "desde": "2026-07-31", "hasta": "2026-08-02" }
@@ -83,7 +80,6 @@
   {
     "ejemplo": 9,
     "titulo": "Pide desde ayer",
-    "pendiente": true,
     "dado": { "visitas": ["2026-07-27..2026-07-31"] },
     "cuando": [
       { "el": "2026-07-31", "accion": "congelar", "desde": "2026-07-30", "hasta": "2026-08-02" }
@@ -93,7 +89,6 @@
   {
     "ejemplo": 10,
     "titulo": "Las fechas están al revés",
-    "pendiente": true,
     "dado": { "visitas": ["2026-07-27..2026-07-31"] },
     "cuando": [
       { "el": "2026-07-31", "accion": "congelar", "desde": "2026-08-04", "hasta": "2026-08-01" }
@@ -103,7 +98,6 @@
   {
     "ejemplo": 11,
     "titulo": "Se pisa con otra",
-    "pendiente": true,
     "dado": { "visitas": ["2026-07-27..2026-07-31"], "congelaciones": ["2026-08-01..2026-08-04"] },
     "cuando": [
       { "el": "2026-07-31", "accion": "congelar", "desde": "2026-08-04", "hasta": "2026-08-06" }
@@ -113,7 +107,6 @@
   {
     "ejemplo": 12,
     "titulo": "Una detrás de otra",
-    "pendiente": true,
     "dado": { "visitas": ["2026-07-27..2026-07-31"], "congelaciones": ["2026-08-01..2026-08-03"] },
     "cuando": [
       { "el": "2026-07-31", "accion": "congelar", "desde": "2026-08-04", "hasta": "2026-08-05" }
@@ -154,7 +147,6 @@
   {
     "ejemplo": 16,
     "titulo": "Vacaciones de fin de año",
-    "pendiente": true,
     "dado": { "visitas": ["2026-12-25..2026-12-29"] },
     "cuando": [
       { "el": "2026-12-29", "accion": "congelar", "desde": "2026-12-30", "hasta": "2027-01-03" }
@@ -164,7 +156,6 @@
   {
     "ejemplo": 17,
     "titulo": "Fin de año sin días bastantes",
-    "pendiente": true,
     "dado": { "visitas": ["2026-12-25..2026-12-29"], "congelaciones": ["2026-06-01..2026-06-06"] },
     "cuando": [
       { "el": "2026-12-29", "accion": "congelar", "desde": "2026-12-30", "hasta": "2027-01-03" }

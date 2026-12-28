@@ -1,4 +1,4 @@
-import { mkdtempSync, rmSync } from 'node:fs';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -21,6 +21,7 @@ describe('fileStore', () => {
       id: 'marta',
       name: 'Marta',
       visits: ['2026-03-02', '2026-03-03', '2026-03-04', '2026-03-05'],
+      freezes: [],
     });
   });
 
@@ -33,5 +34,11 @@ describe('fileStore', () => {
     const restarted = fileStore(path, DEMO, day('2026-05-01'));
     expect(restarted.members().find(({ id }) => id === 'omar')?.visits).toEqual(['2026-03-06']);
     expect(restarted.members()).toHaveLength(store.members().length);
+  });
+
+  it('reads files written before freezes existed', () => {
+    const path = join(folder, 'gymapp.json');
+    writeFileSync(path, '[{ "id": "marta", "name": "Marta", "visits": ["2026-03-05"] }]');
+    expect(fileStore(path, DEMO, day('2026-03-06')).members()[0]?.freezes).toEqual([]);
   });
 });

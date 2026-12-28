@@ -1,4 +1,6 @@
-import { addDays, dayAt, type Day } from './day.ts';
+import { addDays, dayAt, yearOf, type Day } from './day.ts';
+import type { Flags } from './flags.ts';
+import { balance, rejection, type Freeze } from './freeze.ts';
 import type { Member, Store } from './store.ts';
 import { celebration, currentStreak, streakMessage } from './streak.ts';
 
@@ -11,9 +13,19 @@ export interface HomeView {
   readonly celebration: string | undefined;
   readonly visitedToday: boolean;
   readonly lastDays: readonly { day: Day; state: DayState }[];
+  /** Undefined while the feature is off. */
+  readonly freezing: FreezingView | undefined;
+}
+
+export interface FreezingView {
+  /** This year, and any later one with days already asked for. */
+  readonly balances: readonly { year: number; left: number }[];
 }
 
 export type DayState = 'visited' | 'missed' | 'open';
+
+/** What happened with a request: accepted, or the reason why not, in words for the member. */
+export type Outcome = { ok: true } | { ok: false; reason: string };
 
 export class UnknownMember extends Error {}
 
@@ -22,6 +34,7 @@ export class GymApp {
   constructor(
     private readonly store: Store,
     private readonly now: () => Date,
+    private readonly flags: () => Flags,
   ) {}
 
   members(): readonly { id: string; name: string }[] {
@@ -52,6 +65,7 @@ export class GymApp {
         const day = addDays(today, offset);
         return { day, state: stateOf(day) };
       }),
+      freezing: this.flags().freezeStreak ? freezingView(member.freezes, visits, today) : undefined,
     };
   }
 
@@ -63,6 +77,17 @@ export class GymApp {
     this.store.save({ ...member, visits: [...member.visits, today] });
   }
 
+  freezeStreak(memberId: string, wanted: Freeze): Outcome {
+    const member = this.find(memberId);
+    if (!this.flags().freezeStreak) return NOT_AVAILABLE;
+
+    const reason = rejection(wanted, member.freezes, new Set(member.visits), this.today());
+    if (reason) return { ok: false, reason };
+
+    this.store.save({ ...member, freezes: sorted([...member.freezes, wanted]) });
+    return { ok: true };
+  }
+
   private today(): Day {
     return dayAt(this.now());
   }
@@ -72,4 +97,17 @@ export class GymApp {
     if (!member) throw new UnknownMember(memberId);
     return member;
   }
+}
+
+const NOT_AVAILABLE: Outcome = { ok: false, reason: 'Congelar la racha no está disponible ahora mismo.' };
+
+function sorted(freezes: readonly Freeze[]): Freeze[] {
+  return freezes.toSorted((a, b) => (a.start < b.start ? -1 : 1));
+}
+
+function freezingView(freezes: readonly Freeze[], visits: ReadonlySet<Day>, today: Day): FreezingView {
+  const thisYear = yearOf(today);
+  const later = freezes.map(({ end }) => yearOf(end)).filter((year) => year > thisYear);
+  const years = [thisYear, ...new Set(later)].sort((a, b) => a - b);
+  return { balances: years.map((year) => ({ year, left: balance(freezes, visits, year) })) };
 }

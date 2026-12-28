@@ -35,6 +35,10 @@ export function addDays(from: Day, amount: number): Day {
   return date.toISOString().slice(0, 10) as Day;
 }
 
+export function yearOf(value: Day): number {
+  return Number(value.slice(0, 4));
+}
+
 /** "viernes, 6 de marzo" */
 export function longDate(value: Day): string {
   return format(value, { weekday: 'long', day: 'numeric', month: 'long' });

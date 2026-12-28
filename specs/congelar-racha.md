@@ -108,7 +108,7 @@ Salvo que se diga otra cosa, el socio vino del 27 al 31 de julio de 2026 (racha 
 
 ## Preguntas y supuestos
 
-Todas las preguntas las contestó Nuria antes de aprobar la spec.
+Todas las contestó Nuria, y casi todas antes de aprobar la spec.
 
 | Pregunta | Respuesta |
 |---|---|
@@ -121,6 +121,7 @@ Todas las preguntas las contestó Nuria antes de aprobar la spec.
 | ¿Justificante o aprobación? | No. Con siete días al año el abuso posible es pequeño, y no queremos guardar motivos |
 | ¿Y si cruza el fin de año? | Cada día gasta del año al que pertenece |
 | ¿Se guardan los días que sobran? | No. El 1 de enero vuelve a haber siete |
+| Si falla más de una regla, ¿qué se dice? (salió al construir) | Solo el primer motivo, en este orden: fechas al revés, día pasado, se pisa, faltan días |
 
 **Damos por hecho:** se puede congelar aunque la racha esté a 0 y con meses de antelación,
 porque la racha puede ser otra cuando llegue la fecha.
