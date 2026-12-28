@@ -24,5 +24,5 @@ Querría que un socio pudiera **congelar su racha** unos días y encontrarla com
 - ¿Hay que pedir un justificante, o que alguien lo apruebe?
 - ¿Qué pasa con unas vacaciones de Navidad, que empiezan un año y acaban el siguiente?
 
-La práctica empieza aquí: contesta a estas preguntas, busca las que faltan y escribe la
-spec con [`specs/_plantilla.md`](../specs/_plantilla.md).
+**Contestada** en la spec [`specs/congelar-racha.md`](../specs/congelar-racha.md), en "Preguntas y
+supuestos".
