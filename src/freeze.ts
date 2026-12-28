@@ -41,6 +41,20 @@ export function rejection(
   return undefined;
 }
 
+/** What has already happened stays: only the days after today can be given back. */
+export function canUndo({ end }: Freeze, today: Day): boolean {
+  return end > today;
+}
+
+export function hasStarted({ start }: Freeze, today: Day): boolean {
+  return start <= today;
+}
+
+/** What is left after undoing: nothing if it had not started, or up to today if it had. */
+export function undo(freeze: Freeze, today: Day): Freeze | undefined {
+  return hasStarted(freeze, today) ? { ...freeze, end: today } : undefined;
+}
+
 function notEnoughDays(asked: number, left: number, year: number): string {
   const remaining = left === 1 ? 'te queda 1' : `te quedan ${left}`;
   return `Has pedido ${asked} ${asked === 1 ? 'día' : 'días'} de ${year} y ${remaining}.`;

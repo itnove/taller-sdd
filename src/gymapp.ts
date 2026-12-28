@@ -1,6 +1,6 @@
 import { addDays, dayAt, yearOf, type Day } from './day.ts';
 import type { Flags } from './flags.ts';
-import { balance, isFrozen, rejection, type Freeze } from './freeze.ts';
+import { balance, canUndo, isFrozen, rejection, undo, type Freeze } from './freeze.ts';
 import type { Member, Store } from './store.ts';
 import { celebration, currentStreak, streakMessage } from './streak.ts';
 
@@ -87,6 +87,23 @@ export class GymApp {
     if (reason) return { ok: false, reason };
 
     this.store.save({ ...member, freezes: sorted([...member.freezes, wanted]) });
+    return { ok: true };
+  }
+
+  /** Freezes never overlap, so the first day is enough to know which one it is. */
+  undoFreeze(memberId: string, start: Day): Outcome {
+    const member = this.find(memberId);
+    if (!this.flags().freezeStreak) return NOT_AVAILABLE;
+
+    const today = this.today();
+    const freeze = member.freezes.find((candidate) => candidate.start === start);
+    if (!freeze || !canUndo(freeze, today)) {
+      return { ok: false, reason: 'Esa congelación ya no se puede cambiar.' };
+    }
+
+    const others = member.freezes.filter((other) => other !== freeze);
+    const left = undo(freeze, today);
+    this.store.save({ ...member, freezes: sorted(left ? [...others, left] : others) });
     return { ok: true };
   }
 

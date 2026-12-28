@@ -120,7 +120,6 @@
   {
     "ejemplo": 14,
     "titulo": "Cancela antes de empezar",
-    "pendiente": true,
     "dado": { "visitas": ["2026-07-27..2026-07-31"], "congelaciones": ["2026-08-01..2026-08-04"] },
     "cuando": [
       { "el": "2026-07-31", "accion": "quitar congelación", "desde": "2026-08-01" }
@@ -130,7 +129,6 @@
   {
     "ejemplo": 15,
     "titulo": "La termina antes",
-    "pendiente": true,
     "dado": { "visitas": ["2026-07-27..2026-07-31"], "congelaciones": ["2026-08-01..2026-08-07"] },
     "cuando": [
       { "el": "2026-08-03", "accion": "quitar congelación", "desde": "2026-08-01" },

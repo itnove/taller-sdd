@@ -37,7 +37,8 @@ export interface Example {
 /** "el" is a day, or a moment with its time zone when the time matters. */
 type Step =
   | { el: string; accion: 'registrar visita' }
-  | { el: string; accion: 'congelar'; desde: string; hasta: string };
+  | { el: string; accion: 'congelar'; desde: string; hasta: string }
+  | { el: string; accion: 'quitar congelación'; desde: string };
 
 const MEMBER = 'nuria-prueba';
 
@@ -92,6 +93,8 @@ function act(app: GymApp, step: Step): Outcome {
       return { ok: true };
     case 'congelar':
       return app.freezeStreak(MEMBER, { start: day(step.desde), end: day(step.hasta) });
+    case 'quitar congelación':
+      return app.undoFreeze(MEMBER, day(step.desde));
   }
 }
 
